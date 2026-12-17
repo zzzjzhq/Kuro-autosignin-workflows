@@ -31,20 +31,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Generate random wait time (1-5 minutes)
-        id: random_wait
-        run: |
-          RANDOM_WAIT=$(( (RANDOM % 5) + 1 ))
-          echo "随机等待时间: $RANDOM_WAIT 分钟"
-          WAIT_SECONDS=$((RANDOM_WAIT * 60))
-          echo "等待时间: $WAIT_SECONDS 秒"
-          sleep $WAIT_SECONDS
-
       - name: Run auto checkin script
         id: run_script
         continue-on-error: true
         env:
           CONFIGS: ${{ secrets.CONFIGS }}
         run: |
-          echo "任务在随机时间执行：$(date)"
+          echo "任务在时间执行：$(date)"
           python main.py

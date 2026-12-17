@@ -10,47 +10,36 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. 检出代码
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
-      # 2. 设置 Python 环境
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.10'
 
-      # 3. 手动缓存依赖
       - name: Cache pip packages
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
-          path: ~/.cache/pip  # pip 默认缓存路径
+          path: ~/.cache/pip
           key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
           restore-keys: |
             ${{ runner.os }}-pip-
 
-      # 4. 安装依赖
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      # 5. 生成 1 到 5 分钟的随机等待时间
       - name: Generate random wait time (1-5 minutes)
         id: random_wait
         run: |
-          # 生成 1 到 5 之间的随机数（分钟）
           RANDOM_WAIT=$(( (RANDOM % 5) + 1 ))
           echo "随机等待时间: $RANDOM_WAIT 分钟"
-
-          # 将分钟转换为秒
           WAIT_SECONDS=$((RANDOM_WAIT * 60))
           echo "等待时间: $WAIT_SECONDS 秒"
-
-          # 等待到随机时间
           sleep $WAIT_SECONDS
 
-      # 6. 运行脚本
       - name: Run auto checkin script
         id: run_script
         continue-on-error: true
